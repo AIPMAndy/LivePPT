@@ -1,0 +1,373 @@
+:root {
+  --paper: #f9f8f4;
+  --ink: #23211f;
+  --muted: #665f58;
+  --accent: #b83214;
+  --line: #dbd8d2;
+}
+.mast {
+  border-bottom: 1px solid var(--line);
+}
+.intro {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 54px 0 38px;
+}
+h1 {
+  font-size: clamp(52px, 5.4vw, 84px);
+  letter-spacing: -0.065em;
+  line-height: 1.13;
+}
+h1 em {
+  font: italic 1.07em/1.08 var(--serif);
+  color: var(--accent);
+  font-weight: bold;
+}
+.intro p {
+  max-width: 570px;
+  margin-top: 20px;
+  font-size: 17px;
+}
+.actions,
+.bar,
+.pager,
+.row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.actions {
+  font-size: 15px;
+  font-weight: 600;
+}
+.actions a,
+#demo .row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.commands summary {
+  padding-block: 9px;
+  min-height: 44px;
+}
+.primary {
+  color: white;
+  background: #24211f;
+  padding: 14px 22px;
+  border-radius: 36px;
+}
+.primary:hover {
+  background: var(--accent);
+  color: white;
+}
+.bench {
+  display: grid;
+  grid-template-columns: minmax(0, 31fr) minmax(0, 69fr);
+  gap: 8px;
+  background: #262422;
+  padding: 8px;
+  border-radius: 22px;
+  box-shadow: 0 18px 46px #452a171a;
+}
+.source,
+.viewer {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 15px;
+}
+.source {
+  background: #32302e;
+  color: #fff;
+}
+.bar,
+.pager,
+.row {
+  justify-content: space-between;
+}
+.bar,
+.pager {
+  font-size: 14px;
+  min-height: 54px;
+  padding: 0 20px;
+}
+.bar label,
+.bar > span,
+#count {
+  font-family: var(--mono);
+  font-size: 13px;
+}
+.bar button,
+.pager button {
+  min-height: 44px;
+}
+.bar button {
+  color: #ffab8c;
+}
+.bar button:focus-visible,
+.commands summary:focus-visible {
+  outline-color: #ffad87;
+  outline-offset: -2px;
+  border-radius: 5px;
+}
+.bar button { padding-inline: 6px; }
+.bar button:hover,
+.pager button:hover {
+  text-decoration: underline;
+}
+#draft {
+  flex: auto;
+  resize: none;
+  min-height: 190px;
+  background: #2c2a28;
+  border: 0;
+  border-block: 1px solid #494744;
+  color: #fff6e7;
+  font: 15px/1.8 var(--mono);
+  padding: 22px;
+}
+#draft:focus-visible {
+  outline-offset: -4px;
+  outline-color: #ffad87;
+}
+.source p {
+  color: #d5cfc8;
+  font-size: 13px;
+  padding: 14px 20px;
+}
+#slide {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 2.05;
+  min-height: 300px;
+  flex: auto;
+  background: #ec4a27;
+  color: #fff9e1;
+  touch-action: pan-y;
+}
+#slide:focus-visible {
+  outline-offset: -5px;
+  outline-color: #fff;
+}
+#slide svg {
+  height: 125%;
+  position: absolute;
+  right: -9%;
+  top: -12%;
+  z-index: -1;
+  transition: transform 0.4s ease;
+}
+.art-copy {
+  position: absolute;
+  inset: 9% 41% 10% 6%;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: center;
+}
+#edition {
+  margin-bottom: auto;
+  font: 14px var(--mono);
+  letter-spacing: 0.08em;
+}
+#slideTitle {
+  font-size: clamp(36px, 4vw, 62px);
+  line-height: 1.16;
+  letter-spacing: -0.045em;
+}
+#summary {
+  font-size: clamp(14px, 1.4vw, 20px);
+  margin: 14px 0 auto;
+}
+#slideTitle,
+#summary {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  white-space: pre-line;
+}
+.pager {
+  background: white;
+  color: #2b2925;
+}
+.band,
+.start {
+  display: grid;
+  gap: 5%;
+  padding: 78px 0;
+  grid-template-columns: repeat(3, 1fr);
+}
+.band b {
+  font: 15px var(--mono);
+  color: var(--accent);
+}
+.band h3 {
+  margin: 14px 0 10px;
+  font-size: 23px;
+}
+#demo {
+  padding: 64px 0;
+  background: #ece9e1;
+}
+#demo p,
+.start p {
+  margin-top: 14px;
+}
+#demo a {
+  color: var(--accent);
+}
+h2 {
+  font-size: clamp(30px, 4vw, 48px);
+  letter-spacing: -0.04em;
+}
+iframe {
+  border: 0;
+  border-radius: 15px;
+  display: block;
+  margin-top: 26px;
+  width: 100%;
+  height: clamp(550px, 58vw, 800px);
+  background: white;
+}
+.start {
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+}
+.commands {
+  background: #272624;
+  color: #fff6ee;
+  padding: 4px 22px 22px;
+  border-radius: 16px;
+}
+.commands .bar {
+  padding: 0;
+  border-bottom: 1px solid #454342;
+}
+.commands pre {
+  margin: 20px 0;
+}
+.commands p {
+  color: #ddd;
+}
+@media (max-width: 970px) {
+  .intro {
+    display: block;
+  }
+  .actions {
+    margin-top: 22px;
+  }
+  .bench {
+    grid-template-columns: 1fr;
+  }
+  .source {
+    order: 2;
+  }
+  .source p {
+    padding: 8px 14px;
+  }
+  #draft {
+    min-height: 125px;
+    height: 125px;
+  }
+  .band,
+  .start {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 50px 0;
+  }
+  .mast {
+    gap: 12px;
+  }
+  .mast nav {
+    gap: 15px;
+  }
+}
+@media (max-width: 600px) {
+  .intro {
+    padding: 32px 0 24px;
+  }
+  .intro p {
+    font-size: 15px;
+    margin-top: 14px;
+  }
+  .primary {
+    padding: 12px 15px;
+  }
+  .actions {
+    font-size: 13px;
+    gap: 12px;
+  }
+  h1 {
+    font-size: clamp(32px, 10vw, 48px);
+  }
+  :lang(zh) h1 {
+    font-size: clamp(40px, 12vw, 56px);
+  }
+  #slide {
+    aspect-ratio: 1.62;
+    min-height: 178px;
+  }
+  #slide svg {
+    right: -18%;
+  }
+  #slideTitle {
+    font-size: clamp(20px, 6vw, 31px);
+  }
+  #summary {
+    font-size: 12px;
+    margin-top: 8px;
+  }
+  .pager,
+  .bar {
+    min-height: 44px;
+    padding: 0 12px;
+    font-size: 12px;
+  }
+  .bench {
+    padding: 5px;
+    gap: 5px;
+  }
+  .art-copy {
+    right: 39%;
+  }
+  #draft {
+    font-size: 16px;
+    padding: 12px 14px;
+  }
+  .source p {
+    font-size: 12px;
+  }
+  iframe {
+    height: 660px;
+  }
+  #demo {
+    padding: 38px 0;
+  }
+  #edition {
+    font-size: 12px;
+  }
+}
+#slide svg {
+  max-width: 66%;
+  right: -12%;
+}
+.art-copy {
+  right: 44%;
+}
+@media (max-width: 600px) {
+  #slide svg {
+    max-width: 65%;
+    right: -15%;
+  }
+  .art-copy {
+    right: 46%;
+  }
+  #slideTitle {
+    font-size: clamp(19px, 5.6vw, 30px);
+  }
+}

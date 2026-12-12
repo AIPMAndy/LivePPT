@@ -1104,24 +1104,31 @@ body {
 .dot-nav {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
 }
-
 .dot-nav button {
-  width: 10px;
-  height: 10px;
-  border: none;
-  border-radius: 999px;
-  background: rgba(201, 163, 106, 0.36);
+  width: 36px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  padding: 0;
   cursor: pointer;
-  transition: width 230ms ease, background-color 230ms ease;
 }
-
-.dot-nav button.is-active {
-  width: 42px;
-  background: linear-gradient(90deg, var(--lp-accent-deep), var(--lp-accent));
-  box-shadow: 0 0 16px rgba(201, 163, 106, 0.42);
+.dot-nav button::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  background: #98754d;
+  border-radius: 99px;
+  transition: width 180ms ease;
 }
+.dot-nav button.is-active::before {
+  width: 78%;
+  background: var(--lp-accent-deep);
+}
+.dot-nav button:focus-visible { outline-offset: -3px; }
 
 .controls {
   display: inline-flex;
@@ -1316,4 +1323,75 @@ body {
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* Keep playback and narration outside the scrolling slide on short screens. */
+.deck {
+  display: grid;
+  height: 100dvh;
+  min-height: 0;
+  grid-template-columns: minmax(0,1fr);
+  grid-template-rows: minmax(0,1fr) auto auto;
+  padding: 36px 16px 12px;
+  gap: 10px;
+}
+.slide-root {
+  min-height: 0;
+  overflow: auto;
+  padding: 6px;
+  align-items: safe center;
+  overflow-wrap: anywhere;
+}
+.slide-shell {min-height:0;flex-shrink:0;padding:28px}
+.slide-root :is(.split-grid,.usecase-grid,.hero-grid,.sim-grid,.module-grid,.info-grid) > * {min-width:0}
+.script-footer,.bottom-toolbar {position:relative;inset:auto;min-width:0}
+.script-footer {padding:0}
+.script-bubble {padding:10px 18px}
+.bottom-toolbar{grid-template-columns:1fr auto 1fr}
+.controls{justify-content:flex-end}
+.slide-root:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #8d5427;outline-offset:2px}
+.slide-root:focus-visible{outline-offset:-3px}
+.hero-title,.pain-title,.big-title,.module-title,.summary-title{line-height:1.2}
+.hero-title b{display:inline-block;max-width:100%;font-weight:inherit}
+.hero-title span{color:#88531c}
+.hero-title,.hero-title span,.summary-title{text-wrap:balance}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .controls button:hover:not(:disabled) { transform: none; }
+}
+@media (min-width:760px) and (max-width:1260px) {
+  .hero-grid,.split-grid,.sim-grid,.usecase-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+  .hero-right{order:initial}
+  .hero-title{font-size:clamp(30px,3.6vw,48px)}
+  .hero-left{gap:14px}
+  .hero-sub{font-size:15px}
+}
+@media (max-width:900px){
+  .deck{gap:7px;padding:32px 9px 9px}
+  .bottom-toolbar{grid-template-columns:1fr auto;gap:9px 4px;padding:8px;border-radius:16px}
+  .step-hint{font-size:12px;letter-spacing:0}
+  .dot-nav button{width:clamp(24px,7.7vw,36px);height:36px}
+  .controls{grid-column:1/-1;gap:4px}
+  .controls button{padding:7px 3px;min-height:44px;font-size:12px}
+  .slide-shell{padding:18px;border-radius:20px}
+  .slide-root{padding:2px}
+}
+@media(max-width:759px){
+  .hero-right{display:none}
+  .hero-title,.pain-title,.big-title,.module-title,.summary-title{font-size:clamp(23px,5.3vw,34px)}
+  .hero-title span{font-size:.8em}
+  .hero-left,.copy-column{gap:14px}
+  .hero-meta,.hero-actions{gap:6px}
+  .meta-pill{padding:5px 6px;font-size:12px;letter-spacing:.015em}
+  .hero-sub,.lead{font-size:14px}
+  .hero-actions .action-btn{font-size:12px;padding:10px}
+  .slide-shell,.summary-shell,.info-card,.template-market,.module-card,.agent-loadout,.terminal-body{padding:14px}
+  .template-item,.market-head,.loadout-head,.summary-actions{flex-wrap:wrap}
+  .terminal-card,.log-panel{min-width:0;max-width:100%}
+  .script-bubble{padding:8px 12px;font-size:12px;border-radius:12px;line-height:1.5}
+}
+@media(max-height:450px){
+  .deck{padding-top:10px}
+  .watermark{display:none}
+  .script-bubble{max-height:20vh;overflow:auto;pointer-events:auto}
 }

@@ -244,6 +244,8 @@ function getTemplateButtonState(templateId) {
 }
 
 function renderCover(scene) {
+  const phrases = (text) => text.split(/(?<=[：，])/u)
+    .map((phrase) => `<b>${escapeHtml(phrase)}</b>`).join("<wbr>");
   return `
     <section class="slide-shell scene-enter">
       <div class="hero-grid">
@@ -252,11 +254,11 @@ function renderCover(scene) {
             <span class="meta-pill">LivePPT Skill</span>
             <span class="meta-pill indigo">项目推广动态演示</span>
           </div>
-          <h1 class="hero-title">${escapeHtml(scene.title)}<br/><span>${escapeHtml(scene.highlight)}</span></h1>
+          <h1 class="hero-title">${phrases(scene.title)}<br/><span>${phrases(scene.highlight)}</span></h1>
           <p class="hero-sub">${escapeHtml(scene.subtitle)}</p>
           <div class="hero-actions">
             <a class="action-btn primary" href="${repo}" target="_blank" rel="noreferrer">⭐ 查看 GitHub 仓库</a>
-            <a class="action-btn secondary" href="${repo}/tree/main/demos/liveppt-promo" target="_blank" rel="noreferrer">🎬 查看 Demo 源码</a>
+            <a class="action-btn secondary" href="${repo}/tree/main/skills/public/LivePPT/demos/liveppt-promo" target="_blank" rel="noreferrer">🎬 查看 Demo 源码</a>
           </div>
         </div>
 
@@ -508,23 +510,29 @@ function buildSlideMarkup(scene) {
 }
 
 function renderDots() {
-  dotNav.innerHTML = slides
-    .map(
-      (scene, index) => `
-      <button
-        type="button"
-        data-index="${index}"
-        class="${index === current ? "is-active" : ""}"
-        aria-label="第 ${index + 1} 页：${escapeHtml(scene.nav)}"
-      ></button>
-    `,
-    )
-    .join("");
+  if (!dotNav.childElementCount) {
+    slides.forEach((scene, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.dataset.index = String(index);
+      button.setAttribute("aria-label", `第 ${index + 1} 页，${scene.nav}`);
+      dotNav.appendChild(button);
+    });
+  }
+  const focused = dotNav.contains(document.activeElement);
+  Array.from(dotNav.children).forEach((button, index) => {
+    button.classList.toggle("is-active", index === current);
+    button.setAttribute("aria-current", index === current ? "step" : "false");
+  });
+  if (focused) dotNav.children[current].focus({ preventScroll: true });
 }
 
 function renderButtons() {
+  const trigger = document.activeElement;
   prevBtn.disabled = current === 0;
   nextBtn.disabled = current === slides.length - 1;
+  if (trigger === prevBtn && prevBtn.disabled) nextBtn.focus();
+  if (trigger === nextBtn && nextBtn.disabled) prevBtn.focus();
 }
 
 function renderProgress() {
@@ -545,6 +553,7 @@ function renderFooterScript() {
 function renderSlide() {
   const scene = slides[current];
   slideRoot.innerHTML = buildSlideMarkup(scene);
+  slideRoot.scrollTop = 0;
 
   if (scene.type === "simulator") {
     patchSimulatorLogs();
@@ -567,6 +576,10 @@ function stopAutoPlay() {
 
 function startAutoPlay() {
   if (autoTimer) return;
+  if (current === slides.length - 1) {
+    current = 0;
+    renderSlide();
+  }
   playBtn.classList.add("is-playing");
   playBtn.textContent = "⏸ 暂停自动播放";
 
@@ -703,6 +716,7 @@ slideRoot.addEventListener("click", handleSlideClick);
 document.addEventListener("keydown", (event) => {
   const activeTag = document.activeElement?.tagName;
   if (["INPUT", "TEXTAREA", "SELECT"].includes(activeTag)) return;
+  if (event.key === " " && ["BUTTON", "A"].includes(activeTag)) return;
 
   if (event.key === "ArrowRight" || event.key === " ") {
     event.preventDefault();
@@ -717,6 +731,7 @@ document.addEventListener("keydown", (event) => {
   }
 
   if (event.key === "Home") {
+    event.preventDefault();
     stopAutoPlay();
     current = 0;
     renderSlide();
@@ -724,6 +739,7 @@ document.addEventListener("keydown", (event) => {
   }
 
   if (event.key === "End") {
+    event.preventDefault();
     stopAutoPlay();
     current = slides.length - 1;
     renderSlide();
@@ -731,6 +747,7 @@ document.addEventListener("keydown", (event) => {
 });
 
 app.addEventListener("mousemove", (event) => {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const bounds = app.getBoundingClientRect();
   const x = ((event.clientX - bounds.left) / bounds.width) * 100;
   const y = ((event.clientY - bounds.top) / bounds.height) * 100;
