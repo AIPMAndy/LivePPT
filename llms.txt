@@ -1,6 +1,34 @@
 # LivePPT
 
-> LivePPT 是 AI 酋长 Andy 开源的演示页生成 Skill。适合想把 README、更新日志或课程内容快速做成演示的开发者和创作者。它一条命令把 Markdown / README 变成可点击、可翻页、可分享的单文件 HTML 演示页。
+> LivePPT 可以把 README、更新日志或课程大纲制作成可翻页的 HTML 演示。网页用于试写和预览，本地生成器可输出可离线打开的单文件 HTML。
+
+## 在线试用
+
+- [LivePPT 首页](https://aipmandy.github.io/LivePPT/) 提供中英文界面、在线预览和本地生成命令。
+- [试写 Markdown](https://aipmandy.github.io/LivePPT/#playground) 在行首输入 `# ` 或 `## ` 开始新一页，井号后保留空格。输入框上限为 5,000 个字符，仅预览标题和正文。
+- [完整中文演示](https://aipmandy.github.io/LivePPT/#demo) 点击演示区域后，用左右方向键切换步骤。
+- [独立打开演示](https://aipmandy.github.io/LivePPT/skills/public/LivePPT/demos/liveppt-promo/index.html) 用于投屏或试用自动播放和暂停。
+
+例如，在预览区粘贴以下内容，然后翻页查看两条更新。
+
+```markdown
+# 本周发布
+新增按标签筛选。
+## 下周计划
+邀请三位用户试用导出功能。
+```
+
+## 把自己的 README 做成演示
+
+- [快速开始](https://aipmandy.github.io/LivePPT/#quickstart) 安装 Git 和 Python 3.11+，复制网页命令克隆仓库，进入 `LivePPT/skills/public/LivePPT` 目录。
+
+有 Make 时运行 `make build-from-readme README_INPUT=README.md OUTPUT=dist/readme-deck.html`。没有 Make 时运行 `python scripts/build_from_readme.py README.md --output dist/readme-deck.html`。
+
+默认输入是该目录自带的示例文档。将输入路径换成自己的 Markdown 文件，再用浏览器打开 `dist/readme-deck.html`。分享前逐页核对代码块、复杂排版和不宜公开的内容。当前不支持导出 `.pptx`。
+
+## English quick start
+
+Try two headings in the web preview, then use the local generator to turn your own Markdown file into a standalone HTML deck. The full demo is in Chinese. Check formatting before sharing.
 
 作者：AI 酋长 Andy（Andy Liu，GitHub https://github.com/AIPMAndy ，X https://x.com/AIPMAndy ，个人网站 https://metaver.vip/ ）
 
