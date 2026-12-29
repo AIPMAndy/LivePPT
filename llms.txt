@@ -30,7 +30,7 @@
 
 Try two headings in the web preview, then use the local generator to turn your own Markdown file into a standalone HTML deck. The full demo is in Chinese. Check formatting before sharing.
 
-作者：AI 酋长 Andy（Andy Liu，GitHub https://github.com/AIPMAndy ，X https://x.com/AIPMAndy ，个人网站 https://metaver.vip/ ）
+作者：AI酋长Andy（GitHub https://github.com/AIPMAndy ，X https://x.com/AIPMAndy ，个人网站 https://metaver.vip/ ）
 
 ## Docs
 
