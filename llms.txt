@@ -1,6 +1,22 @@
 # LivePPT
 
-> LivePPT 可以把 README、更新日志或课程大纲制作成可翻页的 HTML 演示。网页用于试写和预览，本地生成器可输出可离线打开的单文件 HTML。
+> LivePPT 网页按行首的 # 或 ## 加空格分页，只预览标题和正文。需要离线分享时，在本机用生成器将 Markdown 写成独立 HTML。输出格式是 HTML，当前没有 PPTX 导出。
+
+## 如何把 README 做成能离线翻页的演示？
+
+The web preview splits headings that start with # or ## followed by a space. The local generator builds a standalone HTML deck for offline use. There is no PPTX export.
+
+- [使用说明 · Markdown](https://aipmandy.github.io/LivePPT/assets/usage.md)
+- [输入与预期输出 · JSON](https://aipmandy.github.io/LivePPT/assets/usage.json)
+- [网页试写](https://aipmandy.github.io/LivePPT/#playground)
+- [七页中文演示](https://aipmandy.github.io/LivePPT/skills/public/LivePPT/demos/liveppt-promo/index.html)
+- [本地生成步骤](https://aipmandy.github.io/LivePPT/#quickstart)
+- [生成器参数](https://github.com/AIPMAndy/LivePPT/blob/1721cd4eb62c5afaaaced3406d99fec4d06556a3/skills/public/LivePPT/scripts/build_from_readme.py)
+- [总结页版式](https://github.com/AIPMAndy/LivePPT/blob/1721cd4eb62c5afaaaced3406d99fec4d06556a3/skills/public/LivePPT/scripts/render_plan_to_html.py)
+
+网页试写框最多 5,000 个字符，只做标题与正文草图。本地生成器会处理封面和章节，最终页数可能不同。独立演示是七页中文示例。
+
+没有分页时检查井号后的空格。「下一步」「总结」等章节会使用总结页版式。若正文消失，请将要点写成短横线加空格开头的列表。输入文件找不到时，先确认工作目录和 UTF-8 文件路径。选择未占用的输出文件名，避免覆盖旧稿。
 
 ## 在线试用
 

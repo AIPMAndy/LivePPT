@@ -22,9 +22,25 @@
 <meta name="twitter:title" content="LivePPT · Markdown 转交互式 HTML 演示">
 <meta name="twitter:description" content="试写 Markdown 标题，预览并翻页。使用 LivePPT 将 README 生成可离线分享的独立 HTML 演示。">
 <meta name="twitter:image" content="https://aipmandy.github.io/LivePPT/assets/LivePPT-share.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "LivePPT · Markdown 转交互式 HTML 演示", "url": "https://aipmandy.github.io/LivePPT/", "description": "试写 Markdown 标题，预览并翻页。使用 LivePPT 将 README 生成可离线分享的独立 HTML 演示。", "inLanguage": ["zh-CN", "en"], "image": "https://aipmandy.github.io/LivePPT/assets/LivePPT-share.png", "author": {"@type": "Person", "name": "Andy", "url": "https://metaver.vip/", "sameAs": ["https://github.com/AIPMAndy"]}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"LivePPT · Markdown 转交互式 HTML 演示","url":"https://aipmandy.github.io/LivePPT/","description":"试写 Markdown 标题，预览并翻页。使用 LivePPT 将 README 生成可离线分享的独立 HTML 演示。","inLanguage":["zh-CN","en"],"image":"https://aipmandy.github.io/LivePPT/assets/LivePPT-share.png","author":{"@type":"Person","name":"Andy","url":"https://metaver.vip/","sameAs":["https://github.com/AIPMAndy"]},"subjectOf":{"@type":"Question","name":"如何把 README 做成能离线翻页的演示？","acceptedAnswer":{"@type":"Answer","text":"LivePPT 网页按行首的 # 或 ## 加空格分页，只预览标题和正文。需要离线分享时，在本机用生成器将 Markdown 写成独立 HTML。输出格式是 HTML，当前没有 PPTX 导出。"}}}</script>
 <link rel="stylesheet" href="assets/base.css">
 <link rel="stylesheet" href="assets/liveppt.css">
+
+<link rel="alternate" type="text/markdown" href="https://aipmandy.github.io/LivePPT/assets/usage.md" title="LivePPT · Markdown">
+<link rel="alternate" type="application/json" href="https://aipmandy.github.io/LivePPT/assets/usage.json" title="LivePPT · JSON">
+<style>
+main noscript p{margin-block:1rem;line-height:1.65}
+main noscript a,#brief-load a{text-decoration:underline;text-underline-offset:4px}
+.reading-note{border-top:1px solid var(--line);padding-block:clamp(24px,4vw,48px);line-height:1.65;overflow-wrap:anywhere}
+.reading-note h2{max-width:36em;font-size:clamp(21px,2.3vw,32px);line-height:1.34;letter-spacing:-.02em}
+.reading-note p{max-width:52em;color:inherit;margin-top:12px}
+.reading-note details{margin:10px 0;border:0;padding:0}
+.reading-note summary{width:fit-content;min-height:44px;padding:9px 0;color:inherit}
+.reading-note a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px;color:inherit;padding-inline:2px}
+.reading-note .reading-links{font-size:15px;display:flex;align-items:center;flex-wrap:wrap;gap:0 12px}
+.reading-note .reading-links span{color:var(--muted)}
+.reading-note .reading-links a:focus-visible,.reading-note summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+</style>
 </head><body data-project="LivePPT">
 <a href="#main" class="skip"><span  data-en="Skip to content">跳到内容</span></a>
 <header class="mast wrap" id="top">
@@ -37,15 +53,23 @@
 <p><span  data-en="Turn Markdown or a README into HTML slides. Try the headings below, then build your full deck locally.">把 Markdown 或 README 变成可翻页的 HTML 演示。先试试下面的标题，再用本地命令生成完整文件。</span></p></div>
 <div class="actions"><a href="#quickstart" class="primary"><span  data-en="Get the command ↓">获取生成命令 ↓</span></a><a href="#demo" class=""><span  data-en="View full demo ↗">播放完整演示 ↗</span></a></div>
 </section>
+<noscript><p class="wrap">翻页和编辑预览需要 JavaScript。可直接阅读<a href="#quickstart">生成步骤</a>和<a href="assets/usage.md">输入示例</a>。</p></noscript>
 <section class="bench wrap" id="playground">
 <div class="source"><div class="bar"><label for="draft">README.md</label><button type="button" id="reset"><span  data-en="Reset sample">还原示例</span></button></div>
-<textarea id="draft" spellcheck="false" maxlength="5000"></textarea>
+<textarea id="draft" spellcheck="false" maxlength="5000"># 日光档案
+一座城市的二十四小时
+
+## 清晨五点
+第一束光，落在屋顶。
+
+## 太阳下山后
+街灯把夜色分成小块。</textarea>
 <p><span  data-en="Use # or ## for each new slide. This local sketch previews headings and text only.">用 # 或 ## 开始新一页。此处仅预览标题和正文，输入留在当前页面。</span></p></div>
 <div class="viewer"><div id="slide" tabindex="0" role="group">
 <svg viewBox="0 0 480 510" aria-hidden="true" preserveAspectRatio="xMidYMid meet"><defs><linearGradient id="fold" x1="0" x2="0.9" y2="0.7"><stop stop-color="#fff9bf"/><stop offset=".46" stop-color="#fff3cc"/><stop offset="1" stop-color="#ff7340"/></linearGradient></defs><g id="fan"></g></svg>
-<div class="art-copy"><b id="edition">L / 01</b><h2 id="slideTitle"></h2><div id="summary"></div></div>
+<div class="art-copy"><b id="edition">L / 01</b><h2 id="slideTitle">日光档案</h2><div id="summary">一座城市的二十四小时</div></div>
 </div>
-<div class="pager"><button type="button" id="prev">← <span  data-en="Back">上一页</span></button><output id="count"></output><button type="button" id="next"><span  data-en="Next">下一页</span> →</button></div></div>
+<div class="pager"><button type="button" id="prev">← <span  data-en="Back">上一页</span></button><output id="count">1 / 3</output><button type="button" id="next"><span  data-en="Next">下一页</span> →</button></div></div>
 </section>
 <section class="wrap band" id="features">
 <article><b>01</b><h3  data-en="Start with an outline">从大纲开始</h3><p  data-en="Split your README into slides by heading. Pick a theme and brand.">按标题拆分 README，选择主题和品牌名。</p></article><article><b>02</b><h3  data-en="Present in a browser">在浏览器里讲</h3><p  data-en="Jump between sections or use arrow keys to advance.">用目录跳转，方向键翻页，随时查看进度。</p></article><article><b>03</b><h3  data-en="Share one HTML file">发一个 HTML 文件</h3><p  data-en="Open the file offline or publish on a static host.">离线打开生成的页面，或上传到静态网站。</p></article>
@@ -57,14 +81,21 @@
 </div></section>
 <section class="wrap start" id="quickstart">
 <div><h2  data-en="Build your first deck">生成第一份演示</h2>
-<p  data-en="Requires Git, Python 3.11+ and Make. The command uses the sample README. Change the input path to use your own file.">需要 Git、Python 3.11+ 和 Make。命令会读取仓库自带的 README，替换输入路径就能用自己的文件。</p>
+<p  data-en="Use Git and Python 3.11+. Make is optional. The command uses the sample README. Change the input path to use your own file.">使用 Git 和 Python 3.11+。没有 Make 可用下方的 Python 命令。命令会读取仓库自带的 README，替换输入路径就能用自己的文件。</p>
 <p  data-en="Open dist/readme-deck.html in your browser. Check complex formatting manually. PowerPoint export is unavailable.">生成后用浏览器打开 dist/readme-deck.html。复杂排版需要复核，暂不导出 .pptx。</p></div>
 <div class="commands"><div class="bar"><span>Terminal</span><button id="copyCommand" data-copy="commands"><span  data-en="Copy commands">复制命令</span></button></div>
 <pre id="commands">git clone https://github.com/AIPMAndy/LivePPT.git
 cd LivePPT/skills/public/LivePPT
 make build-from-readme README_INPUT=README.md OUTPUT=dist/readme-deck.html</pre>
 <details><summary><span  data-en="Windows or no Make">Windows 或没有 Make</span></summary><p  data-en="From the same directory, replace the last command with this one.">在同一目录，用下面这行替换最后一条命令。</p><pre>python scripts/build_from_readme.py README.md --output dist/readme-deck.html</pre></details></div>
-</section></main>
+</section><section id="usage" class="reading-note wrap" aria-labelledby="usage-title">
+<h2 id="usage-title"><span data-en="How do I turn a README into an offline slide deck?">如何把 README 做成能离线翻页的演示？</span></h2>
+<p data-en="The web preview splits headings that start with # or ## followed by a space. The local generator builds a standalone HTML deck for offline use. There is no PPTX export.">LivePPT 网页按行首的 # 或 ## 加空格分页，只预览标题和正文。需要离线分享时，在本机用生成器将 Markdown 写成独立 HTML。输出格式是 HTML，当前没有 PPTX 导出。</p>
+<details><summary><span data-en="Limits and troubleshooting">使用限制与排错</span></summary>
+<p data-en="The browser accepts up to 5,000 characters. The generator builds its own cover and sections, so page counts can differ. The standalone demo has seven slides in Chinese. Check the space after each heading marker. Summary sections such as 下一步 and 总结 show list items. Prefix each point with a dash and a space if a paragraph disappears. Resolve the UTF-8 input path from the project directory. Choose an unused output name.">网页试写框最多 5,000 个字符，只做标题与正文草图。本地生成器会处理封面和章节，最终页数可能不同。独立演示是七页中文示例。 没有分页时检查井号后的空格。「下一步」「总结」等章节会使用总结页版式。若正文消失，请将要点写成短横线加空格开头的列表。输入文件找不到时，先确认工作目录和 UTF-8 文件路径。选择未占用的输出文件名，避免覆盖旧稿。</p></details>
+<div class="reading-links"><a href="skills/public/LivePPT/demos/liveppt-promo/index.html"><span data-en="Full demo">独立演示</span></a><span data-en="Read examples">可读示例</span><a href="assets/usage.md">Markdown</a><a href="assets/usage.json">JSON</a><a href="llms.txt">llms.txt</a></div>
+</section>
+</main>
 <footer class="credit wrap"><strong>Andy</strong>
 <div class="contacts">
 <span><span  data-en="WeChat">微信</span> <b id="wechat">AIPMAndy</b> <button type="button" data-copy="wechat"><span  data-en="Copy">复制</span></button></span>
